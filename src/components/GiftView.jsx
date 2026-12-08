@@ -158,7 +158,18 @@ function Body({ d, t, name, replay }) {
         <section className="gift-countdown center" aria-live="off">
           <span className="letter-kicker">A date worth looking forward to</span>
           <h2>{d.specialDateLabel || 'Our special day'}</h2>
-          {countdown === 0 ? <p className="countdown-now">The day is here! ✨</p> : (
+
+          <p className="gift-countdown-date">
+            {new Date(d.specialDate).toLocaleString(undefined, {
+              day: 'numeric',
+              month: 'long',
+              year: 'numeric',
+              hour: 'numeric',
+              minute: '2-digit',
+            })}
+          </p>
+
+                    {countdown === 0 ? <p className="countdown-now">The day is here! ✨</p> : (
             <div className="countdown-units">
               {[['Days', Math.floor(countdown / 86400000)], ['Hours', Math.floor(countdown / 3600000) % 24], ['Minutes', Math.floor(countdown / 60000) % 60], ['Seconds', Math.floor(countdown / 1000) % 60]].map(([label, value]) => (
                 <div key={label}><strong>{String(value).padStart(2, '0')}</strong><small>{label}</small></div>
