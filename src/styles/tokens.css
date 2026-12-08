@@ -1,0 +1,219 @@
+/* ==========================================================================
+   Design tokens
+   1. Theme-independent scale (spacing, type, radius)
+   2. Website appearance themes, scoped by [data-site-theme="<id>"]
+      (the default theme is also bound to :root so nothing is ever unstyled)
+
+   These --site-* variables belong to the WEBSITE only. Gifts are styled by
+   their own occasion theme (--bg/--ink/--ac/--card set in GiftView).
+   ========================================================================== */
+:root {
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-lead: clamp(1.05rem, 0.98rem + 0.4vw, 1.3rem);
+  --fs-h3: clamp(1.1rem, 1.02rem + 0.4vw, 1.3rem);
+  --fs-h2: clamp(1.55rem, 1.2rem + 1.5vw, 2.3rem);
+  --fs-h1: clamp(2.1rem, 1.35rem + 3.6vw, 3.9rem);
+
+  --radius-sm: 12px;
+  --radius: 18px;
+  --radius-lg: 26px;
+  --radius-pill: 999px;
+
+  --container: 1120px;
+  --container-narrow: 780px;
+  --nav-h: 64px;
+  --ease: cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+
+/* ---------- 1. Dreamy Pink (default) ---------- */
+:root,
+[data-site-theme='dreamy-pink'] {
+  --site-scheme: light;
+  --site-bg: #fff6fa;
+  --site-bg-2: #ffe7f1;
+  --site-surface: #ffffff;
+  --site-surface-2: #fff0f6;
+  --site-text: #3d1f33;
+  --site-muted: #7a5568;
+  --site-border: #f3d2e1;
+  --site-primary: #d6336c;
+  --site-primary-hover: #b9265a;
+  --site-on-primary: #ffffff;
+  --site-primary-soft: #ffe3ee;
+  --site-accent: #a855f7;
+  --site-accent-soft: #f3e4ff;
+  --site-link: #b9265a;
+  --site-input: #ffffff;
+  --site-ring: #d6336c;
+  --site-nav: rgb(255 246 250 / 0.84);
+  --site-shadow: 150 40 90;
+  --site-danger: #b3123a;
+  --site-success: #157347;
+}
+
+/* ---------- 2. Midnight Purple ---------- */
+[data-site-theme='midnight-purple'] {
+  --site-scheme: dark;
+  --site-bg: #130f2a;
+  --site-bg-2: #1f1747;
+  --site-surface: #1e1943;
+  --site-surface-2: #272156;
+  --site-text: #f1edff;
+  --site-muted: #b9afe0;
+  --site-border: #3b3377;
+  --site-primary: #7c3aed;
+  --site-primary-hover: #6d28d9;
+  --site-on-primary: #ffffff;
+  --site-primary-soft: #2f2566;
+  --site-accent: #f0abfc;
+  --site-accent-soft: #3d2474;
+  --site-link: #c4b5fd;
+  --site-input: #17133a;
+  --site-ring: #c4b5fd;
+  --site-nav: rgb(19 15 42 / 0.84);
+  --site-shadow: 0 0 10;
+  --site-danger: #fda4af;
+  --site-success: #86efac;
+}
+
+/* ---------- 3. Elegant Minimal ---------- */
+[data-site-theme='elegant-minimal'] {
+  --site-scheme: light;
+  --site-bg: #faf9f6;
+  --site-bg-2: #f0eee8;
+  --site-surface: #ffffff;
+  --site-surface-2: #f6f4ef;
+  --site-text: #1d1d1b;
+  --site-muted: #5c5b55;
+  --site-border: #e3e0d6;
+  --site-primary: #1d1d1b;
+  --site-primary-hover: #3b3a36;
+  --site-on-primary: #faf9f6;
+  --site-primary-soft: #ecebe5;
+  --site-accent: #8a6420;
+  --site-accent-soft: #f1e9d6;
+  --site-link: #1d1d1b;
+  --site-input: #ffffff;
+  --site-ring: #1d1d1b;
+  --site-nav: rgb(250 249 246 / 0.86);
+  --site-shadow: 30 30 20;
+  --site-danger: #a3162b;
+  --site-success: #1c6b3a;
+}
+
+/* ---------- 4. Ocean Breeze ----------
+[data-site-theme='ocean-breeze'] {
+  --site-scheme: light;
+  --site-bg: #f1f9ff;
+  --site-bg-2: #dff1fb;
+  --site-surface: #ffffff;
+  --site-surface-2: #eaf6fd;
+  --site-text: #0c2d48;
+  --site-muted: #4b6479;
+  --site-border: #cde5f4;
+  --site-primary: #0369a1;
+  --site-primary-hover: #075985;
+  --site-on-primary: #ffffff;
+  --site-primary-soft: #d9eefb;
+  --site-accent: #0f766e;
+  --site-accent-soft: #d5f2ee;
+  --site-link: #075985;
+  --site-input: #ffffff;
+  --site-ring: #0369a1;
+  --site-nav: rgb(241 249 255 / 0.86);
+  --site-shadow: 5 60 100;
+  --site-danger: #b3123a;
+  --site-success: #157347;
+} */
+
+/* ---------- 5. Peach Blossom ---------- */
+[data-site-theme='peach-blossom'] {
+  --site-scheme: light;
+  --site-bg: #fff8f3;
+  --site-bg-2: #ffe9db;
+  --site-surface: #ffffff;
+  --site-surface-2: #fff1e7;
+  --site-text: #4a2a1d;
+  --site-muted: #7a5545;
+  --site-border: #f5d9c6;
+  --site-primary: #c2410c;
+  --site-primary-hover: #9a3412;
+  --site-on-primary: #ffffff;
+  --site-primary-soft: #ffe2cf;
+  --site-accent: #be185d;
+  --site-accent-soft: #fde1ec;
+  --site-link: #9a3412;
+  --site-input: #ffffff;
+  --site-ring: #c2410c;
+  --site-nav: rgb(255 248 243 / 0.86);
+  --site-shadow: 160 70 30;
+  --site-danger: #b3123a;
+  --site-success: #15703f;
+}
+
+/* ---------- 6. Dark Romance ---------- */
+[data-site-theme='dark-romance'] {
+  --site-scheme: dark;
+  --site-bg: #14070d;
+  --site-bg-2: #250b17;
+  --site-surface: #22101a;
+  --site-surface-2: #2c1421;
+  --site-text: #fbe9ee;
+  --site-muted: #d4a9b7;
+  --site-border: #4d2236;
+  --site-primary: #be123c;
+  --site-primary-hover: #9f1239;
+  --site-on-primary: #ffffff;
+  --site-primary-soft: #3a1224;
+  --site-accent: #f4b183;
+  --site-accent-soft: #3f1d2c;
+  --site-link: #fda4af;
+  --site-input: #190912;
+  --site-ring: #fda4af;
+  --site-nav: rgb(20 7 13 / 0.86);
+  --site-shadow: 0 0 0;
+  --site-danger: #fda4af;
+  --site-success: #86efac;
+}
+
+
+/* ---------- Additional premium website appearance themes ---------- */
+[data-site-theme='lavender-dreams'] {
+  --site-scheme: light; --site-bg: #f8f5ff; --site-bg-2: #e9e1ff; --site-surface: #fff; --site-surface-2: #f1ecff;
+  --site-text: #30234d; --site-muted: #71628d; --site-border: #ded3f6; --site-primary: #8060cf; --site-primary-hover: #6848b7;
+  --site-on-primary: #fff; --site-primary-soft: #e9e0ff; --site-accent: #c18bdc; --site-accent-soft: #f4e8fb;
+  --site-link: #6848b7; --site-input: #fff; --site-ring: #8060cf; --site-nav: rgb(248 245 255 / .86); --site-shadow: 80 55 130;
+  --site-danger: #a3164a; --site-success: #157347;
+}
+[data-site-theme='royal-gold'] {
+  --site-scheme: light; --site-bg: #fbf7ed; --site-bg-2: #efe3c5; --site-surface: #fffdf7; --site-surface-2: #f5eedc;
+  --site-text: #382b16; --site-muted: #766344; --site-border: #e8d8b5; --site-primary: #98712b; --site-primary-hover: #76551e;
+  --site-on-primary: #fff; --site-primary-soft: #f0e4c8; --site-accent: #b88943; --site-accent-soft: #f7edd9;
+  --site-link: #76551e; --site-input: #fffdf7; --site-ring: #98712b; --site-nav: rgb(251 247 237 / .88); --site-shadow: 90 65 25;
+  --site-danger: #a3162b; --site-success: #286b43;
+}
+[data-site-theme='cherry-blossom'] {
+  --site-scheme: light; --site-bg: #fff7f8; --site-bg-2: #f9e3e9; --site-surface: #fff; --site-surface-2: #fff0f3;
+  --site-text: #512b3b; --site-muted: #896778; --site-border: #f0d2dc; --site-primary: #c65b82; --site-primary-hover: #a84369;
+  --site-on-primary: #fff; --site-primary-soft: #f9e2ea; --site-accent: #e8a8bb; --site-accent-soft: #fff0f4;
+  --site-link: #a84369; --site-input: #fff; --site-ring: #c65b82; --site-nav: rgb(255 247 248 / .88); --site-shadow: 135 65 95;
+  --site-danger: #a3163c; --site-success: #157347;
+}
+[data-site-theme='ocean-blue'] {
+  --site-scheme: light; --site-bg: #f1f9ff; --site-bg-2: #dceffc; --site-surface: #fff; --site-surface-2: #e8f5ff;
+  --site-text: #102f4c; --site-muted: #55718a; --site-border: #c9e1f3; --site-primary: #1675ad; --site-primary-hover: #105d8d;
+  --site-on-primary: #fff; --site-primary-soft: #d9edfb; --site-accent: #49a7a2; --site-accent-soft: #dcf4f0;
+  --site-link: #105d8d; --site-input: #fff; --site-ring: #1675ad; --site-nav: rgb(241 249 255 / .88); --site-shadow: 20 75 115;
+  --site-danger: #a3163c; --site-success: #157347;
+}
+[data-site-theme='cute-pastel'] {
+  --site-scheme: light; --site-bg: #fff9f0; --site-bg-2: #f3e8ff; --site-surface: #fff; --site-surface-2: #fff1f6;
+  --site-text: #49334f; --site-muted: #806b86; --site-border: #efdaed; --site-primary: #d36ba8; --site-primary-hover: #b84d8c;
+  --site-on-primary: #fff; --site-primary-soft: #ffe4f2; --site-accent: #8e80d9; --site-accent-soft: #eeeaff;
+  --site-link: #a94d89; --site-input: #fff; --site-ring: #d36ba8; --site-nav: rgb(255 249 240 / .88); --site-shadow: 125 75 135;
+  --site-danger: #a3163c; --site-success: #157347;
+}
